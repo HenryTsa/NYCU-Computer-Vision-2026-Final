@@ -56,7 +56,7 @@ Download the wheel from the Kaggle dataset `ns6464/ns64-imc2025lib` and install:
 pip install --no-deps ns64_imc2025lib-0.1.50-py3-none-any.whl
 pip install -r requirements.txt  # other dependency wheels
 ```
-
+ Due to the the storage limit(~72GB), we don't push entire library to github.
 ### 4. Download Model Weights
 
 Place model weights under `extra/pretrained_models/`:
@@ -84,7 +84,59 @@ ln -s /path/to/aliked-n16.pth extra/kagglehub/aliked-n16/aliked-n16.pth
 ```
 
 ---
+## Dataset Download
 
+  Install the Kaggle CLI and set up your API key:
+
+  ```bash
+  pip install kaggle
+  ```
+  https://www.kaggle.com/settings → API → Create New Token to download kaggle.json
+  ``` bash
+  mkdir -p ~/.kaggle && mv kaggle.json ~/.kaggle/kaggle.json
+  chmod 600 ~/.kaggle/kaggle.json
+  ```
+  ### Kaggle Datasets
+  ``` bash
+  mkdir -p input && cd input
+  ```
+  ### Pipeline library and dependency wheels
+  ``` bash
+  kaggle datasets download -d ns6464/ns64-imc2025lib --unzip -p ns64-imc2025lib
+  ``` 
+  ### IMC2025 pretrained models（MASt3R、ISC、VGGT_FIX ...）
+  ``` bash
+  kaggle datasets download -d ns6464/imc2025models --unzip -p imc2025models
+  ``` 
+  ### IMC2023 pretrained models（SuperPoint ...）
+  ``` bash
+  kaggle datasets download -d ns6464/imc2023models --unzip -p imc2023models
+  ``` 
+  ### GLOMAP executable file
+  ``` bash
+  kaggle datasets download -d ns6464/glomap --unzip -p glomap
+
+  cd ..
+
+  Kaggle Models（ALIKED、LightGlue、DINOv2）
+
+  kaggle models instances versions download \
+    oldufo/aliked/pyTorch/aliked-n16/1 \
+    -p input/kagglehub/aliked-n16 --unzip
+
+  kaggle models instances versions download \
+    oldufo/lightglue/pyTorch/aliked/1 \
+    -p input/kagglehub/lightglue-aliked --unzip
+
+  kaggle models instances versions download \
+    metaresearch/dinov2/pyTorch/base/1 \
+    -p input/kagglehub/dinov2-base --unzip
+  ```
+  ### Competition testing file
+  ``` bash
+  kaggle competitions download -c image-matching-challenge-2025 \
+    -p input/competition --unzip
+  ```
 ## Usage
 
 ### Local Testing (Single GPU)
