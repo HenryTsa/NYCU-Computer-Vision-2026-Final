@@ -1,0 +1,19 @@
+# Large model/data directories
+input/
+extra/
+
+# Symlinks to Kaggle paths
+glomap_lib
+hf_grounding_dino_base/
+hf_sam_vit_base/
+hf_vggt_1b/
+siglip2_so400m_patch14_384/
+
+# Binary / compiled files
+*.so
+custom_ops/
+.dist_output/
+
+# Results
+submission.csv
+/tmp/
