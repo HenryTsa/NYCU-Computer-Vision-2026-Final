@@ -152,18 +152,12 @@ point_tracking_matchers:
 
 ![Leaderboard](leaderboard.jpg)
 
-### Scene-level Comparison
 
-| Scene | MASt3R Hybrid (baseline) | VGGT_FIX (ours) |
-|-------|--------------------------|-----------------|
-| stairs | 15.89 | **25.07** |
-| ETs | — | — |
-| **Overall** | — | — |
 
 > Results on the IMC2025 public leaderboard. VGGT_FIX yields a **+9.18** improvement on the `stairs` scene compared to the MASt3R Hybrid baseline.
 
 ---
-
+<!--
 ## Method Details
 
 ### Why VGGT?
@@ -179,7 +173,7 @@ This is faster per pair while achieving substantially better results on textural
 ### VGGT_FIX
 
 `VGGT_FIX` (`model_tracker_fixed_e20.pt`) is a fine-tuned version of the base VGGT-1B model specifically optimized for the tracking task. It is loaded via `torch.load()` + `load_state_dict()` and is then **slimmed** (camera head, point head, and depth head are removed) to reduce VRAM usage to ~10 GB.
-
+-->
 ---
 
 ## Repository Structure
