@@ -11,7 +11,7 @@ The task is **Structure from Motion (SfM)**: given a set of unordered images of 
 
 Our approach builds upon the **1st-place solution** of IMC2025, with a key modification replacing the MASt3R Hybrid matcher with **VGGT (Visual Geometry Grounded Deep Structure from Motion)** as the point tracking matcher. VGGT's tracking head uses a large Vision Transformer backbone to track keypoints across image pairs, yielding significantly better matches in challenging scenes such as stairways.
 
-![Method Overview](method_overview.png)
+![Method Overview](method_overview.jpg)
 
 ### Key Components
 
@@ -150,7 +150,7 @@ point_tracking_matchers:
 
 ### Leaderboard Score
 
-![Leaderboard](leaderboard.png)
+![Leaderboard](leaderboard.jpg)
 
 ### Scene-level Comparison
 
